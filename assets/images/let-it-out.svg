@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <!-- Soft pastel backdrop circle -->
+  <ellipse cx="120" cy="142" rx="86" ry="9" fill="#E2EEF4" />
+  <!-- Notebook -->
+  <rect x="34" y="42" width="76" height="94" rx="9" fill="#FFFFFF" stroke="#B6CEDB" stroke-width="2" />
+  <rect x="42" y="54" width="6" height="6" rx="3" fill="#ADD8E6" />
+  <rect x="42" y="72" width="6" height="6" rx="3" fill="#ADD8E6" />
+  <rect x="42" y="90" width="6" height="6" rx="3" fill="#ADD8E6" />
+  <rect x="42" y="108" width="6" height="6" rx="3" fill="#ADD8E6" />
+  <line x1="56" y1="60" x2="96" y2="60" stroke="#DCE8EF" stroke-width="3" stroke-linecap="round" />
+  <line x1="56" y1="76" x2="90" y2="76" stroke="#DCE8EF" stroke-width="3" stroke-linecap="round" />
+  <line x1="56" y1="92" x2="94" y2="92" stroke="#DCE8EF" stroke-width="3" stroke-linecap="round" />
+  <!-- Drawer Box -->
+  <rect x="122" y="74" width="88" height="62" rx="10" fill="#FAF9F6" stroke="#B6CEDB" stroke-width="2" />
+  <rect x="130" y="96" width="72" height="32" rx="7" fill="#E6F2F7" stroke="#B6CEDB" stroke-width="1.8" />
+  <rect x="156" y="109" width="20" height="5" rx="2.5" fill="#9BB7C6" />
+  <!-- Folded Letter resting above drawer -->
+  <rect x="136" y="42" width="60" height="42" rx="7" transform="rotate(-6 136 42)" fill="#FFFFFF" stroke="#B6CEDB" stroke-width="2" />
+  <path d="M138 45L167 64L194 40" stroke="#C6DCE7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Gentle Cloud Accent -->
+  <path d="M98 30C98 25.5 101.8 22 106.2 22C109.7 22 112.7 24.1 113.8 27.1C114.6 26.7 115.6 26.5 116.6 26.5C119.9 26.5 122.5 29.1 122.5 32.3C122.5 35.5 119.9 38 116.6 38H105.5C101.3 38 98 34.5 98 30Z" fill="#FFFFFF" stroke="#C5DAE5" stroke-width="1.6" />
+</svg>

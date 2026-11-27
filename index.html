@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Jar. — A little place for everything.</title>
+  <meta name="description" content="Little Jar. 一個收藏情緒，也收藏生活的地方。" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <button type="button" class="brand-button" data-nav="home" aria-label="回到 Little Jar 首頁">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-title">Little Jar.</span>
+        </button>
+
+        <nav class="site-nav" aria-label="主要導覽">
+          <button type="button" class="nav-link is-active" data-nav="home">Home</button>
+          <button type="button" class="nav-link" data-nav="let-it-out">Let it out</button>
+          <button type="button" class="nav-link" data-nav="happiness">Happiness Jar</button>
+          <button type="button" class="nav-link" data-nav="memories">My Memories</button>
+          <button type="button" class="nav-link" data-nav="settings">Settings</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+      <!-- 1. Home -->
+      <section id="page-home" class="page is-active" aria-labelledby="home-heading">
+        <div class="home-hero">
+          <p class="hero-tagline">A little place for everything.</p>
+          <h1 id="home-heading" class="hero-title">Little Jar.</h1>
+          <div class="hero-copy">
+            <p class="copy-lead">今天，想留下些什麼？</p>
+            <p class="copy-sub">有些話可以寫下來，有些瞬間值得收藏。</p>
+          </div>
+        </div>
+
+        <div class="home-spaces">
+          <button type="button" class="space-card space-card--blue" data-nav="let-it-out">
+            <div class="space-illustration">
+              <img src="assets/images/let-it-out.svg" alt="筆記本、信紙與抽屜插畫" />
+            </div>
+            <div class="space-card-body">
+              <span class="space-label">Emotion Space</span>
+              <h2 class="space-title">Let it out</h2>
+              <p class="space-desc">把想說的話留在紙上，安心放進抽屜裡。</p>
+            </div>
+          </button>
+
+          <button type="button" class="space-card space-card--pink" data-nav="happiness">
+            <div class="space-illustration">
+              <img src="assets/images/happiness-jar.svg" alt="裝著星星與紙條的透明玻璃瓶插畫" />
+            </div>
+            <div class="space-card-body">
+              <span class="space-label">Scrapbook Jar</span>
+              <h2 class="space-title">Happiness Jar</h2>
+              <p class="space-desc">替生活裡微小卻發亮的瞬間，留一個位置。</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="home-secondary">
+          <button type="button" class="secondary-card" data-nav="memories">
+            <span class="secondary-title">My Memories</span>
+            <span class="secondary-desc">重新翻閱過去寫下的文字與收藏</span>
+          </button>
+          <button type="button" class="secondary-card" data-nav="settings">
+            <span class="secondary-title">Settings</span>
+            <span class="secondary-desc">匯出備份、匯入資料與隱私說明</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Let it out -->
+      <section id="page-let-it-out" class="page" aria-labelledby="let-it-out-heading" hidden>
+        <div class="page-header page-header--blue">
+          <div class="page-header-top">
+            <button type="button" id="btn-emotion-back" class="btn-text-back">← 返回首頁</button>
+            <span id="emotion-draft-status" class="draft-status" aria-live="polite"></span>
+          </div>
+          <h1 id="let-it-out-heading" class="page-title">Let it out</h1>
+          <p class="page-subtitle">把想說的話，留在這裡。</p>
+        </div>
+
+        <div class="paper-card" id="emotion-paper-card">
+          <p id="emotion-mode-badge" class="mode-badge" hidden>正在編輯既有的情緒紀錄</p>
+          <form id="emotion-form" novalidate>
+            <div class="form-row-split">
+              <div class="form-group">
+                <label for="emotion-date" class="form-label">日期</label>
+                <input type="date" id="emotion-date" name="date" class="form-input" />
+              </div>
+
+              <div class="form-group form-group--grow">
+                <label for="emotion-title" class="form-label">標題 <span class="optional-tag">選填</span></label>
+                <input
+                  type="text"
+                  id="emotion-title"
+                  name="title"
+                  class="form-input"
+                  maxlength="80"
+                  placeholder="幫這段話取個名字，或留空也可以"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="emotion-content" class="form-label">想寫下來的事</label>
+              <textarea
+                id="emotion-content"
+                name="content"
+                class="form-textarea form-textarea--diary"
+                rows="10"
+                placeholder="不用整理成完整的句子，照著現在的心情寫下來就好……"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">結尾小圖案 <span class="optional-tag">選填・純粹裝飾</span></span>
+              <div id="emotion-decorations" class="decoration-picker" role="group" aria-label="選擇結尾小圖案">
+                <button type="button" class="deco-btn" data-deco="star" aria-pressed="false" title="星星">☆</button>
+                <button type="button" class="deco-btn" data-deco="heart" aria-pressed="false" title="愛心">♡</button>
+                <button type="button" class="deco-btn" data-deco="cloud" aria-pressed="false" title="雲朵">☁</button>
+                <button type="button" class="deco-btn" data-deco="flower" aria-pressed="false" title="花朵">✿</button>
+                <button type="button" class="deco-btn" data-deco="moon" aria-pressed="false" title="月亮">☾</button>
+                <button type="button" class="deco-btn" data-deco="sparkle" aria-pressed="false" title="閃光">✧</button>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-emotion-save" class="btn btn-primary-blue">完成書寫</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 3. Happiness Jar (Main View) -->
+      <section id="page-happiness" class="page" aria-labelledby="happiness-heading" hidden>
+        <div class="page-header page-header--pink">
+          <div class="page-header-top">
+            <button type="button" class="btn-text-back" data-nav="home">← 返回首頁</button>
+          </div>
+          <h1 id="happiness-heading" class="page-title">Happiness Jar</h1>
+          <p class="page-subtitle">那些小小的幸福，都值得留下。</p>
+        </div>
+
+        <div class="jar-stage">
+          <button
+            type="button"
+            id="jar-clickable"
+            class="jar-interactive-wrap"
+            aria-label="打開我的快樂瓶子"
+          >
+            <svg
+              id="jar-visual"
+              class="jar-svg"
+              viewBox="0 0 260 300"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <!-- Soft shadow under jar -->
+              <ellipse cx="130" cy="276" rx="74" ry="10" fill="#E8E4DF" />
+              <!-- Cork / Linen Lid -->
+              <rect x="86" y="24" width="88" height="22" rx="7" fill="#E9D8C8" stroke="#D1B9A3" stroke-width="2" />
+              <rect x="78" y="42" width="104" height="14" rx="7" fill="#FAF9F6" stroke="#C5D2D9" stroke-width="2" />
+              <!-- Glass Jar Body -->
+              <path
+                d="M78 58H182L194 84C198 93 200 103 200 113V242C200 258 187 271 171 271H89C73 271 60 258 60 242V113C60 103 62 93 66 84L78 58Z"
+                fill="#FFFFFF"
+                fill-opacity="0.72"
+                stroke="#B8C8D1"
+                stroke-width="2.5"
+              />
+              <!-- Inner subtle pastel glow -->
+              <path
+                d="M68 116C68 106 70 97 74 89L83 68H177L186 89C190 97 192 106 192 116V239C192 251 182 261 170 261H90C78 261 68 251 68 239V116Z"
+                fill="#F0F6F9"
+                fill-opacity="0.48"
+              />
+              <!-- Decorative items dynamically toggled by count (not clickable) -->
+              <g id="jar-decor-group">
+                <!-- Tier 1 (1+ items) -->
+                <g class="jar-decor-item" data-tier="1">
+                  <rect x="88" y="218" width="32" height="22" rx="4" transform="rotate(-11 88 218)" fill="#F3DDE5" stroke="#DFBFC9" stroke-width="1.5" />
+                  <path d="M150 222L153.5 229.5L161.5 230.5L155.5 236L157 244L150 240L143 244L144.5 236L138.5 230.5L146.5 229.5L150 222Z" fill="#FCE7B2" stroke="#E8C984" stroke-width="1.3" />
+                </g>
+                <!-- Tier 2 (3+ items) -->
+                <g class="jar-decor-item" data-tier="2">
+                  <path d="M124 210C124 205 130 202 134 206C138 202 144 205 144 210C144 216 134 223 134 223C134 223 124 216 124 210Z" fill="#F3DDE5" stroke="#DFBFC9" stroke-width="1.3" />
+                  <rect x="148" y="192" width="28" height="20" rx="4" transform="rotate(14 148 192)" fill="#D9ECF4" stroke="#B7D7E5" stroke-width="1.5" />
+                  <circle cx="98" cy="196" r="9" fill="#FAF0CA" stroke="#E5D395" stroke-width="1.4" />
+                </g>
+                <!-- Tier 3 (6+ items) -->
+                <g class="jar-decor-item" data-tier="3">
+                  <rect x="92" y="162" width="30" height="20" rx="4" transform="rotate(8 92 162)" fill="#FAF9F6" stroke="#D5DCE0" stroke-width="1.5" />
+                  <path d="M142 162L144.8 168L151.3 168.8L146.5 173.3L147.7 179.8L142 176.5L136.3 179.8L137.5 173.3L132.7 168.8L139.2 168L142 162Z" fill="#F3DDE5" stroke="#DFBFC9" stroke-width="1.2" />
+                  <circle cx="168" cy="164" r="7" fill="#D9ECF4" stroke="#B7D7E5" stroke-width="1.3" />
+                </g>
+                <!-- Tier 4 (10+ items) -->
+                <g class="jar-decor-item" data-tier="4">
+                  <path d="M108 134C108 130 113 127.5 116 131C119 127.5 124 130 124 134C124 139 116 144.5 116 144.5C116 144.5 108 139 108 134Z" fill="#FCE7B2" stroke="#E8C984" stroke-width="1.2" />
+                  <rect x="136" y="132" width="28" height="19" rx="4" transform="rotate(-12 136 132)" fill="#F3DDE5" stroke="#DFBFC9" stroke-width="1.4" />
+                </g>
+              </g>
+              <!-- Glass Reflection Highlight -->
+              <path d="M80 112V236" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.85" />
+              <path d="M80 94V101" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.85" />
+              <!-- Small Paper Tag on Jar Neck -->
+              <path d="M75 63C98 70 162 70 185 63" stroke="#D1B9A3" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <div class="jar-counter">
+            <p id="jar-count-en" class="jar-count-en">0 little moments</p>
+            <p id="jar-count-zh" class="jar-count-zh">已經收藏了 0 個小小的幸福。</p>
+          </div>
+
+          <div class="jar-actions">
+            <button type="button" id="btn-open-jar" class="btn btn-secondary">打開我的瓶子</button>
+            <button type="button" id="btn-add-happiness" class="btn btn-primary-pink">新增快樂</button>
+            <button type="button" id="btn-random-memory" class="btn btn-secondary">打開一個回憶</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3B. Memory Cards -->
+      <section id="page-memory-cards" class="page" aria-labelledby="memory-cards-heading" hidden>
+        <div class="page-header page-header--pink">
+          <div class="page-header-top">
+            <button type="button" id="btn-cards-back" class="btn-text-back">← 回到瓶子</button>
+            <button type="button" id="btn-cards-add" class="btn btn-small btn-primary-pink">＋ 新增快樂</button>
+          </div>
+          <h1 id="memory-cards-heading" class="page-title">Memory Cards</h1>
+          <p class="page-subtitle">打開瓶子，看看那些留下來的美好。</p>
+        </div>
+
+        <div id="memory-cards-empty" class="empty-state" hidden>
+          <p>瓶子裡還沒有任何紙條。</p>
+          <p class="empty-sub">當生活裡出現微小的幸福時，再回來放進來吧。</p>
+        </div>
+
+        <div id="memory-cards-grid" class="scrapbook-grid"></div>
+      </section>
+
+      <!-- 3C. Add / Edit Happiness Form -->
+      <section id="page-happiness-form" class="page" aria-labelledby="happiness-form-title" hidden>
+        <div class="page-header page-header--pink">
+          <div class="page-header-top">
+            <button type="button" id="btn-happiness-cancel" class="btn-text-back">← 返回</button>
+          </div>
+          <h1 id="happiness-form-title" class="page-title">收藏一個小小幸福</h1>
+          <p class="page-subtitle">寫下一件讓你感到開心、安心或喜歡的小事。</p>
+        </div>
+
+        <div class="paper-card paper-card--pink">
+          <form id="happiness-form" novalidate>
+            <div class="form-row-split">
+              <div class="form-group">
+                <label for="happiness-date" class="form-label">日期</label>
+                <input type="date" id="happiness-date" name="date" class="form-input" />
+              </div>
+
+              <div class="form-group form-group--grow">
+                <label for="happiness-title" class="form-label">標題 <span class="optional-tag">選填</span></label>
+                <input
+                  type="text"
+                  id="happiness-title"
+                  name="title"
+                  class="form-input"
+                  maxlength="80"
+                  placeholder="例如：吃到很好吃的蛋糕"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="happiness-content" class="form-label">快樂的小瞬間</label>
+              <textarea
+                id="happiness-content"
+                name="content"
+                class="form-textarea"
+                rows="7"
+                placeholder="記下這份微小的快樂……"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">裝飾小圖案 <span class="optional-tag">選填</span></span>
+              <div id="happiness-decorations" class="decoration-picker" role="group" aria-label="選擇裝飾圖案">
+                <button type="button" class="deco-btn" data-deco="star" aria-pressed="false" title="星星">☆</button>
+                <button type="button" class="deco-btn" data-deco="heart" aria-pressed="false" title="愛心">♡</button>
+                <button type="button" class="deco-btn" data-deco="flower" aria-pressed="false" title="花朵">✿</button>
+                <button type="button" class="deco-btn" data-deco="cloud" aria-pressed="false" title="雲朵">☁</button>
+                <button type="button" class="deco-btn" data-deco="sparkle" aria-pressed="false" title="閃光">✧</button>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-happiness-save" class="btn btn-primary-pink">放進我的瓶子</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. My Memories -->
+      <section id="page-memories" class="page" aria-labelledby="memories-heading" hidden>
+        <div class="page-header">
+          <div class="page-header-top">
+            <button type="button" class="btn-text-back" data-nav="home">← 返回首頁</button>
+          </div>
+          <h1 id="memories-heading" class="page-title">My Memories</h1>
+          <p class="page-subtitle">所有你留下的話語與回憶，都在這裡安靜地排好。</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="篩選紀錄分類">
+          <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-tab" data-filter="emotion" role="tab" aria-selected="false">Let it out</button>
+          <button type="button" class="filter-tab" data-filter="happiness" role="tab" aria-selected="false">Happiness</button>
+        </div>
+
+        <div id="memories-empty" class="empty-state" hidden>
+          <p>這個分類裡還沒有紀錄。</p>
+          <p class="empty-sub">隨時都可以寫下想法，或收藏生活裡的小小幸福。</p>
+        </div>
+
+        <div id="memories-list" class="memories-list"></div>
+      </section>
+
+      <!-- 5. Settings -->
+      <section id="page-settings" class="page" aria-labelledby="settings-heading" hidden>
+        <div class="page-header">
+          <div class="page-header-top">
+            <button type="button" class="btn-text-back" data-nav="home">← 返回首頁</button>
+          </div>
+          <h1 id="settings-heading" class="page-title">Settings</h1>
+          <p class="page-subtitle">管理你的備份檔案，並了解資料如何被保存。</p>
+        </div>
+
+        <div class="settings-stack">
+          <div class="settings-card">
+            <h2 class="settings-title">資料備份與管理</h2>
+            <p class="settings-desc">你可以將所有情緒書寫與快樂回憶匯出為 JSON 檔案妥善保存，或從備份檔還原紀錄。</p>
+
+            <div class="settings-actions">
+              <button type="button" id="btn-export-data" class="btn btn-secondary">Export Data（匯出 JSON）</button>
+              <button type="button" id="btn-import-data" class="btn btn-secondary">Import Data（匯入備份）</button>
+              <input type="file" id="input-import-file" accept=".json,application/json" hidden />
+              <button type="button" id="btn-clear-data" class="btn btn-danger-soft">Clear All Data（清除所有資料）</button>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h2 class="settings-title">Privacy｜隱私說明</h2>
+            <ul class="privacy-list">
+              <li>你的所有紀錄與草稿皆儲存在目前瀏覽器的 <strong>LocalStorage</strong> 中。</li>
+              <li>本網站沒有後端資料庫，也不會自動將你的資料上傳至任何雲端伺服器。</li>
+              <li>若你清除瀏覽器的網站資料、快取或無痕視窗關閉，可能會導致紀錄遺失。</li>
+              <li>更換裝置或使用不同瀏覽器時，資料不會自動同步。</li>
+              <li>建議定期使用「Export Data」匯出 JSON 備份檔案，自行妥善保存。</li>
+              <li>LocalStorage 並非加密儲存，無法保證共用裝置上的絕對隱私。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- A Letter into the Drawer Animation Overlay -->
+  <div id="drawer-animation-overlay" class="drawer-overlay" aria-live="polite" hidden>
+    <div class="drawer-scene">
+      <div class="drawer-letter">
+        <span class="letter-line"></span>
+        <span class="letter-line letter-line--short"></span>
+        <span class="letter-seal">♡</span>
+      </div>
+      <div class="drawer-cabinet">
+        <div class="drawer-slot"></div>
+        <div class="drawer-front">
+          <span class="drawer-handle"></span>
+        </div>
+      </div>
+      <p class="drawer-message">已經替你收好了。</p>
+    </div>
+  </div>
+
+  <!-- Modal: Resume Draft -->
+  <div id="modal-draft-restore" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="draft-restore-title" hidden>
+    <div class="modal-box">
+      <h2 id="draft-restore-title" class="modal-title">發現上次未完成的書寫</h2>
+      <p class="modal-desc">這裡還留著你上次暫存的草稿，要接著繼續寫嗎？</p>
+      <div class="modal-actions">
+        <button type="button" id="btn-draft-continue" class="btn btn-primary-blue">繼續上次書寫</button>
+        <button type="button" id="btn-draft-discard" class="btn btn-secondary">放棄草稿</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Emotion Save -->
+  <div id="modal-emotion-confirm" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="emotion-confirm-title" hidden>
+    <div class="modal-box">
+      <h2 id="emotion-confirm-title" class="modal-title">準備好收起這篇紀錄了嗎？</h2>
+      <p class="modal-desc">你可以把它放進抽屜裡保存，或是再多寫一點。</p>
+      <div class="modal-actions modal-actions--stacked">
+        <button type="button" id="btn-confirm-save" class="btn btn-primary-blue">保存這篇</button>
+        <button type="button" id="btn-confirm-edit" class="btn btn-secondary">繼續編輯</button>
+        <button type="button" id="btn-confirm-discard" class="btn btn-danger-soft">放棄這篇</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: View Full Record Detail -->
+  <div id="modal-record-detail" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="modal-box modal-box--paper">
+      <div class="detail-meta">
+        <span id="detail-badge" class="record-badge"></span>
+        <span id="detail-date" class="detail-date"></span>
+        <span id="detail-deco" class="detail-deco" aria-hidden="true"></span>
+      </div>
+      <h2 id="detail-title" class="detail-title"></h2>
+      <div id="detail-content" class="detail-content"></div>
+      <div class="modal-actions modal-actions--split">
+        <div class="modal-actions-left">
+          <button type="button" id="btn-detail-edit" class="btn btn-secondary">編輯</button>
+          <button type="button" id="btn-detail-delete" class="btn btn-danger-soft">刪除</button>
+        </div>
+        <button type="button" id="btn-detail-close" class="btn btn-secondary">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Random Memory Note -->
+  <div id="modal-random-memory" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="random-memory-title" hidden>
+    <div class="modal-box modal-box--note">
+      <p class="note-kicker">From your Happiness Jar</p>
+      <div class="detail-meta">
+        <span id="random-memory-date" class="detail-date"></span>
+        <span id="random-memory-deco" class="detail-deco" aria-hidden="true"></span>
+      </div>
+      <h2 id="random-memory-title" class="detail-title"></h2>
+      <div id="random-memory-content" class="detail-content"></div>
+      <div class="modal-actions">
+        <button type="button" id="btn-random-close" class="btn btn-primary-pink">收好紙條</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Generic Confirmation -->
+  <div id="modal-confirm-dialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-dialog-title" hidden>
+    <div class="modal-box">
+      <h2 id="confirm-dialog-title" class="modal-title"></h2>
+      <p id="confirm-dialog-message" class="modal-desc"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-dialog-cancel" class="btn btn-secondary">取消</button>
+        <button type="button" id="confirm-dialog-ok" class="btn btn-danger-soft">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

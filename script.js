@@ -808,7 +808,7 @@
 
       const titleEl = document.createElement("h2");
       titleEl.className = "card-title";
-      titleEl.textContent = record.title || (isEmotion ? "無題的紀錄" : "小小的幸福瞬間");
+      titleEl.textContent = record.title || (isEmotion ? "-" : "小小的幸福瞬間");
 
       const summaryEl = document.createElement("p");
       summaryEl.className = "card-snippet";
@@ -830,7 +830,7 @@
     dom.detailBadge.textContent = isEmotion ? "Let it out" : "Happiness";
     dom.detailDate.textContent = record.date || "";
     dom.detailDeco.textContent = getDecorationSymbol(record.decoration);
-    dom.detailTitle.textContent = record.title || (isEmotion ? "無題的紀錄" : "小小的幸福瞬間");
+    dom.detailTitle.textContent = record.title || (isEmotion ? "-" : "小小的幸福瞬間");
     dom.detailContent.textContent = record.content || "";
 
     openModal(dom.modalRecordDetail);
